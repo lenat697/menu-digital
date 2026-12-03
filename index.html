@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,11 +7,11 @@
   <meta name="description" content="Comida casera martes, miércoles y viernes; antojitos mexicanos los domingos. Calle 11 Sur s/n, Barrio de Analco, Tecali de Herrera. Arma tu pedido por WhatsApp." />
   <meta name="theme-color" content="#9E3B26" />
 
-  <!-- Favicon de la olla de barro con vapor (SVG embebido, funciona sin archivos externos) -->
+  <!-- Favicon de la olla de barro con vapor -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239E3B26'/%3E%3Cpath d='M24 18c0-3 3-4 3-7M32 16c0-3 3-4 3-7M40 18c0-3 3-4 3-7' stroke='%23FAF5EC' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cellipse cx='32' cy='25' rx='14' ry='4' fill='%23D4A017'/%3E%3Cpath d='M18 25c-4 2-6 8-5 15 1 9 8 14 19 14s18-5 19-14c1-7-1-13-5-15' fill='%23C85A32' stroke='%23FAF5EC' stroke-width='2.4'/%3E%3Cpath d='M14 31c-4 0-5 5-1 7M50 31c4 0 5 5 1 7' stroke='%23FAF5EC' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M22 36l4-3 4 3 4-3 4 3 4-3' stroke='%23D4A017' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- Etiquetas Open Graph (WhatsApp, Facebook, Messenger) -->
-  <!-- Reemplaza TU-USUARIO y TU-REPO con tu enlace real de GitHub Pages y sube una imagen portada.jpg (1200x630 px) -->
+  <!-- Reemplaza TU-USUARIO y TU-REPO con tu enlace real de GitHub Pages y sube portada.jpg (1200x630 px) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="Cocina Económica" />
@@ -481,14 +481,7 @@
 
     .dish-card.has-qty {
       border-color: var(--primary);
-      box-shadow: 0 0 0 1.5px rgba(158, 59, 38, 0.25), var(--shadow);
-    }
-
-    .dish-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      box-shadow: 0 0 0 1.5px rgba(200, 82, 56, 0.35), var(--shadow);
     }
 
     .dish-tag {
@@ -504,13 +497,6 @@
     .dish-name {
       font-size: 1.08rem;
       font-weight: 700;
-    }
-
-    .dish-price {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 1.08rem;
-      white-space: nowrap;
     }
 
     .dish-desc {
@@ -611,7 +597,7 @@
       gap: 10px;
       padding-bottom: 8px;
       border-bottom: 1px dashed var(--border);
-      font-size: 0.93rem;
+      font-size: 0.94rem;
     }
 
     .order-empty {
@@ -621,15 +607,13 @@
       font-size: 0.94rem;
     }
 
-    .order-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .order-note-box {
       margin-top: 14px;
       padding-top: 12px;
       border-top: 2px solid var(--border);
-      font-size: 1.12rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--gold);
+      font-weight: 600;
     }
 
     .form-group {
@@ -737,7 +721,7 @@
       color: #FAF5EC;
       padding: 12px 18px;
       border-radius: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(230, 190, 104, 0.5);
       display: flex;
       align-items: center;
@@ -793,7 +777,7 @@
         <a href="#menu" class="nav-link">Menú</a>
         <a href="#pedido" class="nav-link">Armar pedido</a>
         <a href="#ubicacion" class="nav-link">Ubicación</a>
-        <button id="themeToggle" class="theme-btn" type="button" aria-label="Cambiar tema">🌙</button>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Cambiar tema">☀️</button>
       </div>
     </div>
   </header>
@@ -803,18 +787,13 @@
     <div class="hero-inner">
       <div class="pot-wrapper" aria-hidden="true">
         <svg viewBox="0 0 120 120" width="110" height="110">
-          <!-- Vapor animado -->
           <path class="steam steam-1" d="M44 34 C40 24, 48 18, 44 10" stroke="#FAF5EC" stroke-width="3.5" stroke-linecap="round" fill="none" />
           <path class="steam steam-2" d="M60 30 C56 20, 64 14, 60 6" stroke="#E6BE68" stroke-width="3.5" stroke-linecap="round" fill="none" />
           <path class="steam steam-3" d="M76 34 C72 24, 80 18, 76 10" stroke="#FAF5EC" stroke-width="3.5" stroke-linecap="round" fill="none" />
-          <!-- Borde de la olla -->
           <ellipse cx="60" cy="48" rx="28" ry="8" fill="#D4A017" />
-          <!-- Asas -->
           <path d="M30 60 C18 60, 18 76, 30 76" stroke="#FAF5EC" stroke-width="4" fill="none" stroke-linecap="round" />
           <path d="M90 60 C102 60, 102 76, 90 76" stroke="#FAF5EC" stroke-width="4" fill="none" stroke-linecap="round" />
-          <!-- Cuerpo de la olla de barro -->
           <path d="M32 48 C24 54, 24 88, 36 98 C44 104, 76 104, 84 98 C96 88, 96 54, 88 48 Z" fill="#B8432E" stroke="#FAF5EC" stroke-width="3.2" />
-          <!-- Gremio artesanal dorado -->
           <path d="M34 70 L42 63 L51 70 L60 63 L69 70 L78 63 L86 70" stroke="#E6BE68" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
@@ -879,22 +858,21 @@
       <div class="section-header" style="margin-bottom: 10px;">
         <div class="section-ornament">◆</div>
         <h2>Armador de Pedido para WhatsApp</h2>
-        <p>Revisa tu selección, agrega tus indicaciones y envíalo en un clic al <strong>223 101 5311</strong>.</p>
+        <p>Selecciona tus platillos, agrega tus indicaciones y envíalo al <strong>223 101 5311</strong>. Al recibirlo te confirmamos el costo total.</p>
       </div>
 
       <div class="order-grid">
         <div class="order-list">
           <div id="orderItemsContainer"></div>
-          <div class="order-total">
-            <span>Total estimado:</span>
-            <span id="orderTotal">$0 MXN</span>
+          <div class="order-note-box">
+            ◆ El costo total te lo confirmamos directamente por WhatsApp al atender tu pedido.
           </div>
         </div>
 
         <form id="orderForm" novalidate>
           <div class="form-group">
             <label for="customerName">Tu nombre</label>
-            <input type="text" id="customerName" class="form-control" placeholder="Ej. Natalia" />
+            <input type="text" id="customerName" class="form-control" placeholder="Ej. Luis" />
           </div>
 
           <div class="form-group">
@@ -932,16 +910,17 @@
           <p><strong>Dirección:</strong> Calle 11 Sur s/n, Barrio de Analco, Tecali de Herrera, Puebla.</p>
           <p><strong>Teléfono / WhatsApp:</strong> 223 101 5311</p>
           <div>
-            <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Calle+11+Sur,+Barrio+de+Analco,+Tecali+de+Herrera,+Puebla">Abrir en Google Maps</a>
+            <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/@18.9015647,-97.976937,2171a,75y,240.62h,81.5t/data=!3m7!1e1!3m5!1sd2A5WEamI7N6zQImRv9Uig!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.5%26panoid%3Dd2A5WEamI7N6zQImRv9Uig%26yaw%3D240.62!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D">Abrir en Google Maps</a>
           </div>
         </div>
         <iframe
-          class="map-frame"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Ubicación de Cocina Económica en Tecali de Herrera"
-          src="https://www.google.com/maps?q=Calle+11+Sur,+Barrio+de+Analco,+Tecali+de+Herrera,+Puebla&output=embed">
-        </iframe>
+  class="map-frame"
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+  title="Ubicación de Cocina Económica en Tecali de Herrera"
+  src="https://www.google.com/maps?q=18.9015694,-97.976833&z=18&output=embed">
+</iframe>
+
       </div>
     </section>
   </main>
@@ -954,20 +933,19 @@
   <div class="floating-bar" id="floatingBar">
     <div>
       <strong id="floatingCount">0 productos en tu pedido</strong>
-      <span id="floatingTotal">Total estimado: $0 MXN</span>
+      <span>El costo total se confirma por WhatsApp</span>
     </div>
     <a href="#pedido" class="btn btn-gold" style="padding: 9px 14px; font-size: 0.88rem;">Ver y enviar</a>
   </div>
 
   <script>
     /* =====================================================================
-       CONFIGURACIÓN CENTRAL (Edita aquí teléfono, horarios y precios)
+       CONFIGURACIÓN CENTRAL (Edita aquí teléfono, horarios y platillos)
        ===================================================================== */
     const CONFIG = {
       businessName: "Cocina Económica",
       whatsappNumber: "522231015311",
       // Días: 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
-      // Formato 24h: [hora, minuto]
       schedule: {
         0: { open: [17, 0], close: [22, 0], label: "Domingos de Antojitos", desc: "Elotes, esquites, alitas y bebidas." },
         1: null,
@@ -983,24 +961,24 @@
 
     const MENU = [
       // Entre semana (Mar, Mié y Vie)
-      { id: "chilaquiles", name: "Chilaquiles", category: "entre-semana", tag: "Mar • Mié • Vie", price: 65, desc: "Totopos crujientes en salsa verde o roja con crema, queso y cebolla." },
-      { id: "quesadillas", name: "Quesadillas", category: "entre-semana", tag: "Mar • Mié • Vie", price: 25, desc: "Al comal o fritas con queso fundido y guisado a elegir." },
-      { id: "picaditas",   name: "Picaditas",   category: "entre-semana", tag: "Mar • Mié • Vie", price: 20, desc: "Hechas a mano con salsa verde o roja, cebolla y queso rallado." },
-      { id: "tacos-bistec",name: "Tacos de Bistec", category: "entre-semana", tag: "Mar • Mié • Vie", price: 22, desc: "Bistec asado al momento con cilantro, cebolla y salsa de la casa." },
+      { id: "chilaquiles",  name: "Chilaquiles",     category: "entre-semana", tag: "Mar • Mié • Vie", desc: "Totopos crujientes en salsa verde o roja con crema, queso y cebolla." },
+      { id: "quesadillas",  name: "Quesadillas",     category: "entre-semana", tag: "Mar • Mié • Vie", desc: "Al comal o fritas con queso fundido y guisado a elegir." },
+      { id: "picaditas",    name: "Picaditas",       category: "entre-semana", tag: "Mar • Mié • Vie", desc: "Hechas a mano con salsa verde o roja, cebolla y queso rallado." },
+      { id: "tacos-bistec", name: "Tacos de Bistec", category: "entre-semana", tag: "Mar • Mié • Vie", desc: "Bistec asado al momento con cilantro, cebolla y salsa de la casa." },
 
       // Domingos de Antojitos
-      { id: "elotes",  name: "Elotes Preparados", category: "domingo", tag: "Domingos", price: 30, desc: "Con mayonesa, queso, limón y chile del que pica o del que no pica." },
-      { id: "esquites",name: "Esquites",          category: "domingo", tag: "Domingos", price: 35, desc: "Calientitos en vaso, preparados al gusto con epazote, limón y queso." },
-      { id: "alitas",  name: "Orden de Alitas",   category: "domingo", tag: "Domingos", price: 85, desc: "Crujientes y bañadas en tu salsa favorita." },
+      { id: "elotes",   name: "Elotes Preparados", category: "domingo", tag: "Domingos", desc: "Con mayonesa, queso, limón y chile del que pica o del que no pica." },
+      { id: "esquites", name: "Esquites",          category: "domingo", tag: "Domingos", desc: "Calientitos en vaso, preparados al gusto con epazote, limón y queso." },
+      { id: "alitas",   name: "Orden de Alitas",   category: "domingo", tag: "Domingos", desc: "Crujientes y bañadas en tu salsa favorita." },
 
       // Bebidas
-      { id: "cafe-olla", name: "Café de Olla", category: "bebidas", tag: "Bebida caliente", price: 25, desc: "Tradicional con canela y piloncillo, recién salido de la olla." },
-      { id: "michelada", name: "Michelada",    category: "bebidas", tag: "Bebida fría",     price: 65, desc: "Escarchada con miguelito, limón y mezcla de salsas." },
-      { id: "blue",      name: "Blue (Azulito)", category: "bebidas", tag: "Bebida fría",   price: 70, desc: "Refrescante, escarchado y bien frío." }
+      { id: "cafe-olla", name: "Café de Olla",    category: "bebidas", tag: "Bebida caliente", desc: "Tradicional con canela y piloncillo, recién salido de la olla." },
+      { id: "michelada", name: "Michelada",       category: "bebidas", tag: "Bebida fría",     desc: "Escarchada con miguelito, limón y mezcla de salsas." },
+      { id: "blue",      name: "Blue (Azulito)",  category: "bebidas", tag: "Bebida fría",     desc: "Refrescante, escarchado y bien frío." }
     ];
 
     /* =====================================================================
-       UTILIDADES DE HORARIO EXACTO E INDICADOR DE ESTADO
+       HORARIO EXACTO E INDICADOR DE ESTADO
        ===================================================================== */
     function formatTime12h([h, m]) {
       const period = h >= 12 ? "PM" : "AM";
@@ -1098,7 +1076,7 @@
     }
 
     /* =====================================================================
-       MENÚ Y ARMADOR DE PEDIDO PARA WHATSAPP
+       MENÚ Y ARMADOR DE PEDIDO PARA WHATSAPP (SIN PRECIOS)
        ===================================================================== */
     const cart = {};
     let activeFilter = "todos";
@@ -1114,17 +1092,12 @@
         return `
           <article class="dish-card ${qty > 0 ? "has-qty" : ""}">
             <div>
-              <div class="dish-top">
-                <div>
-                  <span class="dish-tag">${item.tag}</span>
-                  <h3 class="dish-name">${item.name}</h3>
-                </div>
-                <span class="dish-price">$${item.price}</span>
-              </div>
+              <span class="dish-tag">${item.tag}</span>
+              <h3 class="dish-name">${item.name}</h3>
               <p class="dish-desc">${item.desc}</p>
             </div>
             <div class="qty-control">
-              <span class="qty-label">${qty > 0 ? `Subtotal: $${qty * item.price}` : "Agregar al pedido"}</span>
+              <span class="qty-label">${qty > 0 ? "En tu pedido" : "Agregar al pedido"}</span>
               <div class="qty-buttons">
                 <button class="qty-btn" type="button" data-action="dec" data-id="${item.id}" ${qty === 0 ? "disabled" : ""} aria-label="Quitar ${item.name}">−</button>
                 <span class="qty-count">${qty}</span>
@@ -1138,13 +1111,10 @@
 
     function renderCart() {
       const container = document.getElementById("orderItemsContainer");
-      const totalEl = document.getElementById("orderTotal");
       const floatingBar = document.getElementById("floatingBar");
       const floatingCount = document.getElementById("floatingCount");
-      const floatingTotal = document.getElementById("floatingTotal");
 
       const selected = MENU.filter(item => (cart[item.id] || 0) > 0);
-      let total = 0;
       let totalQty = 0;
 
       if (selected.length === 0) {
@@ -1154,13 +1124,11 @@
           <ul class="order-items">
             ${selected.map(item => {
               const qty = cart[item.id];
-              const sub = qty * item.price;
-              total += sub;
               totalQty += qty;
               return `
                 <li class="order-item">
                   <span><strong>${qty}x</strong> ${item.name}</span>
-                  <span>$${sub} MXN</span>
+                  <span style="color: var(--text-muted); font-size: 0.82rem;">${item.tag}</span>
                 </li>
               `;
             }).join("")}
@@ -1168,9 +1136,7 @@
         `;
       }
 
-      totalEl.textContent = `$${total} MXN`;
       floatingCount.textContent = `${totalQty} ${totalQty === 1 ? "producto" : "productos"} en tu pedido`;
-      floatingTotal.textContent = `Total estimado: $${total} MXN`;
       floatingBar.classList.toggle("visible", totalQty > 0);
     }
 
@@ -1212,23 +1178,18 @@
       const mode = document.getElementById("orderMode").value;
       const notes = document.getElementById("orderNotes").value.trim();
 
-      let total = 0;
-      const lines = selected.map(item => {
-        const qty = cart[item.id];
-        const sub = qty * item.price;
-        total += sub;
-        return `• ${qty}x ${item.name} ($${sub})`;
-      });
+      const lines = selected.map(item => `• ${cart[item.id]}x ${item.name}`);
 
       const message = [
         `Hola *${CONFIG.businessName}*, quiero hacer el siguiente pedido:`,
         ``,
         ...lines,
         ``,
-        `*Total estimado:* $${total} MXN`,
         `*Nombre:* ${name}`,
         `*Modalidad:* ${mode}`,
-        notes ? `*Notas:* ${notes}` : null
+        notes ? `*Notas:* ${notes}` : null,
+        ``,
+        `¿Me podrías confirmar el costo total, por favor?`
       ].filter(Boolean).join("\n");
 
       const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -1236,7 +1197,7 @@
     });
 
     /* =====================================================================
-       MODO OSCURO CON PERSISTENCIA
+       MODO OSCURO POR DEFECTO CON PERSISTENCIA
        ===================================================================== */
     const themeToggle = document.getElementById("themeToggle");
     function applyTheme(theme) {
@@ -1245,7 +1206,7 @@
       localStorage.setItem("cocina_theme", theme);
     }
 
-    applyTheme(localStorage.getItem("cocina_theme") || "light");
+    applyTheme(localStorage.getItem("cocina_theme") || "dark");
     themeToggle.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next);
