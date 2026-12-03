@@ -1,835 +1,1264 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Cocina Económica en Barrio de Analco, Tecali. Comida casera martes, miércoles y viernes; antojitos mexicanos los domingos.">
-<title>Cocina Económica — Tecali</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #FBF6F2;
-  --surface: #FFFFFF;
-  --surface-alt: #F3EAE3;
-  --ink: #231416;
-  --ink-soft: #665355;
-  --line: #E6D7CE;
-  --wine: #6E1A27;
-  --wine-deep: #4A0F18;
-  --on-wine: #FFF4E2;
-  --gold: #D9A743;
-  --gold-ink: #9A6F18;
-  --gold-soft: rgba(217, 167, 67, 0.15);
-  --wa: #1D7A4C;
-  --wa-hover: #155E3A;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --shadow-sm: 0 2px 10px rgba(35, 20, 22, 0.04);
-  --shadow-md: 0 14px 34px rgba(35, 20, 22, 0.08);
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #140D0E;
-    --surface: #1F1517;
-    --surface-alt: #2A1C1F;
-    --ink: #F6ECE8;
-    --ink-soft: #B8A3A1;
-    --line: #3A262A;
-    --gold: #E0B04F;
-    --gold-ink: #E0B04F;
-    --gold-soft: rgba(224, 176, 79, 0.14);
-    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-    --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.45);
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #140D0E;
-  --surface: #1F1517;
-  --surface-alt: #2A1C1F;
-  --ink: #F6ECE8;
-  --ink-soft: #B8A3A1;
-  --line: #3A262A;
-  --gold: #E0B04F;
-  --gold-ink: #E0B04F;
-  --gold-soft: rgba(224, 176, 79, 0.14);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.45);
-  color-scheme: dark;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-h1, h2, h3 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-a { color: inherit; }
-
-a:focus-visible, button:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-
-.container {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Patrón artesanal original refinado */
-.tile {
-  background-color: var(--wine);
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(224, 176, 79, 0.14), transparent 65%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 4l14 14-14 14L4 18z' fill='none' stroke='%23E0B04F' stroke-opacity='.22' stroke-width='1.3'/%3E%3Ccircle cx='18' cy='18' r='2.5' fill='%23E0B04F' fill-opacity='.22'/%3E%3C/svg%3E");
-}
-
-/* Barra superior fija */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: color-mix(in srgb, var(--wine-deep) 90%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(224, 176, 79, 0.25);
-  color: var(--on-wine);
-}
-
-.topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 60px;
-}
-
-.brand {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 700;
-  font-style: italic;
-  text-decoration: none;
-  white-space: nowrap;
-  color: var(--on-wine);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.nav-links::-webkit-scrollbar { display: none; }
-
-.nav-links a {
-  text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: rgba(255, 244, 226, 0.8);
-  padding: 6px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-  transition: color 0.2s, background 0.2s;
-}
-
-.nav-links a:hover {
-  color: var(--on-wine);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1px solid rgba(224, 176, 79, 0.4);
-  background: rgba(0, 0, 0, 0.2);
-  color: var(--gold);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.2s, transform 0.15s;
-}
-
-.theme-btn:hover {
-  background: rgba(224, 176, 79, 0.18);
-  transform: scale(1.04);
-}
-
-/* Hero fusión: Artesanal + Profesional */
-.hero {
-  position: relative;
-  text-align: center;
-  padding: 36px 0 48px;
-  color: var(--on-wine);
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 15px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: rgba(20, 8, 10, 0.45);
-  border: 1px solid rgba(224, 176, 79, 0.35);
-  color: var(--on-wine);
-  backdrop-filter: blur(6px);
-  margin-bottom: 22px;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.status-pill.is-open {
-  border-color: rgba(74, 222, 128, 0.5);
-}
-
-.status-pill.is-open .status-dot {
-  background: #4ADE80;
-  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
-}
-
-.hero-olla {
-  display: block;
-  width: 104px;
-  height: auto;
-  margin: 0 auto 8px;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
-}
-
-.steam path {
-  animation: rise 3s ease-in-out infinite;
-  opacity: 0;
-}
-.steam path:nth-child(2) { animation-delay: 1s; }
-.steam path:nth-child(3) { animation-delay: 2s; }
-
-@keyframes rise {
-  0% { opacity: 0; transform: translateY(7px); }
-  50% { opacity: 0.95; }
-  100% { opacity: 0; transform: translateY(-7px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .steam path { animation: none; opacity: 0.75; }
-}
-
-.hero h1 {
-  font-size: clamp(3.1rem, 11vw, 5.2rem);
-  font-weight: 700;
-  font-style: italic;
-  line-height: 0.96;
-  color: var(--on-wine);
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
-}
-
-.orn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 16px auto 18px;
-  color: var(--gold);
-  font-size: 0.85rem;
-}
-
-.orn i {
-  display: block;
-  width: 72px;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-
-.hero-sub {
-  max-width: 520px;
-  margin: 0 auto 28px;
-  color: rgba(255, 244, 226, 0.86);
-  font-size: 0.98rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-/* Borde ondeado clásico del original */
-.scallop {
-  height: 14px;
-  background: radial-gradient(circle at 12px 0, var(--wine) 11px, transparent 12px) 0 0 / 24px 14px repeat-x;
-}
-
-/* Botones */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.15s, background 0.2s, border-color 0.2s;
-}
-
-.btn:hover { transform: translateY(-1px); }
-
-.btn-wa {
-  background: var(--wa);
-  color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-}
-.btn-wa:hover { background: var(--wa-hover); }
-
-.btn-ghost-light {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--on-wine);
-  border: 1px solid rgba(224, 176, 79, 0.55);
-}
-.btn-ghost-light:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: var(--gold);
-}
-
-.btn-wine {
-  background: var(--wine);
-  color: var(--on-wine);
-}
-.btn-wine:hover { background: var(--wine-deep); }
-
-/* Contenido principal */
-main { padding: 44px 0 72px; }
-
-.section { margin-bottom: 52px; }
-.section:last-child { margin-bottom: 0; }
-
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-.section-head h2 {
-  font-size: 2.1rem;
-  font-weight: 700;
-  color: var(--wine);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .section-head h2 { color: var(--gold); }
-}
-:root[data-theme="dark"] .section-head h2 { color: var(--gold); }
-
-.section-kicker {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gold-ink);
-}
-
-/* Días de servicio */
-.days-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-}
-
-.day-card {
-  background: var(--surface);
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  box-shadow: var(--shadow-sm);
-}
-
-.day-card strong {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.day-card span {
-  font-size: 0.84rem;
-  color: var(--ink-soft);
-}
-
-.day-card.is-today {
-  border-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 9%, var(--surface));
-}
-
-.day-card.is-today strong { color: var(--wine); }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .day-card.is-today strong { color: var(--gold); }
-}
-:root[data-theme="dark"] .day-card.is-today strong { color: var(--gold); }
-
-/* Tarjetas de menú con guiño al rombo dorado original */
-.menu-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 12px;
-}
-
-.menu-item {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 15px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s, transform 0.15s;
-}
-
-.menu-item:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
-}
-
-.menu-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.menu-name::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  background: var(--gold);
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
-
-.tag {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--gold-soft);
-  color: var(--gold-ink);
-  white-space: nowrap;
-}
-
-/* Panel destacado: Domingos de Antojitos (con patrón y doble marco) */
-.feature-panel {
-  border-radius: var(--radius-lg);
-  padding: 34px 28px;
-  color: var(--on-wine);
-  border: 2px solid var(--gold);
-  box-shadow: inset 0 0 0 6px var(--wine-deep), var(--shadow-md);
-}
-
-.feature-panel .section-kicker { color: var(--gold); }
-
-.feature-panel h2 {
-  font-size: 2.3rem;
-  font-style: italic;
-  color: var(--on-wine);
-  margin: 4px 0 8px;
-}
-
-.feature-panel p {
-  margin: 0 0 22px;
-  color: rgba(255, 244, 226, 0.85);
-  font-size: 0.95rem;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.chips span {
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  background: rgba(20, 8, 10, 0.34);
-  border: 1.5px solid rgba(224, 176, 79, 0.55);
-  color: var(--on-wine);
-}
-
-/* Contacto y ubicación */
-.contact-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: 30px 28px;
-  box-shadow: var(--shadow-md);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
-  align-items: center;
-}
-
-.contact-info h2 {
-  font-size: 2.1rem;
-  color: var(--wine);
-  margin: 2px 0 6px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .contact-info h2 { color: var(--gold); }
-}
-:root[data-theme="dark"] .contact-info h2 { color: var(--gold); }
-
-.contact-tel {
-  display: inline-block;
-  font-size: 1.65rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-decoration: none;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.contact-tel:hover { color: var(--wine); }
-
-.contact-info address {
-  font-style: normal;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
-.contact-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 210px;
-}
-
-footer {
-  text-align: center;
-  padding: 24px 20px 40px;
-  color: var(--ink-soft);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--line);
-}
-
-@media (max-width: 640px) {
-  .contact-card {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .contact-actions { width: 100%; }
-  .hero { padding: 28px 0 40px; }
-  .feature-panel { padding: 28px 20px; }
-}
-
-@media print {
-  .topbar, .hero-actions, .contact-actions, .status-pill { display: none; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocina Económica | Sabor Casero en Tecali de Herrera</title>
+  <meta name="description" content="Comida casera martes, miércoles y viernes; antojitos mexicanos los domingos. Calle 11 Sur s/n, Barrio de Analco, Tecali de Herrera. Arma tu pedido por WhatsApp." />
+  <meta name="theme-color" content="#9E3B26" />
+
+  <!-- Favicon de la olla de barro con vapor (SVG embebido, funciona sin archivos externos) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239E3B26'/%3E%3Cpath d='M24 18c0-3 3-4 3-7M32 16c0-3 3-4 3-7M40 18c0-3 3-4 3-7' stroke='%23FAF5EC' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cellipse cx='32' cy='25' rx='14' ry='4' fill='%23D4A017'/%3E%3Cpath d='M18 25c-4 2-6 8-5 15 1 9 8 14 19 14s18-5 19-14c1-7-1-13-5-15' fill='%23C85A32' stroke='%23FAF5EC' stroke-width='2.4'/%3E%3Cpath d='M14 31c-4 0-5 5-1 7M50 31c4 0 5 5 1 7' stroke='%23FAF5EC' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M22 36l4-3 4 3 4-3 4 3 4-3' stroke='%23D4A017' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Etiquetas Open Graph (WhatsApp, Facebook, Messenger) -->
+  <!-- Reemplaza TU-USUARIO y TU-REPO con tu enlace real de GitHub Pages y sube una imagen portada.jpg (1200x630 px) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta property="og:site_name" content="Cocina Económica" />
+  <meta property="og:title" content="Cocina Económica — Sabor Casero y Antojitos" />
+  <meta property="og:description" content="Chilaquiles, quesadillas, picaditas, tacos de bistec, café de olla y domingos de elotes, esquites y alitas. ¡Arma tu pedido directo por WhatsApp!" />
+  <meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPO/" />
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/portada.jpg" />
+  <meta property="og:image:alt" content="Cocina Económica en Barrio de Analco, Tecali de Herrera" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cocina Económica — Sabor Casero en Tecali de Herrera" />
+  <meta name="twitter:description" content="Consulta el menú, revisa si estamos abiertos y arma tu pedido rápido por WhatsApp." />
+  <meta name="twitter:image" content="https://TU-USUARIO.github.io/TU-REPO/portada.jpg" />
+
+  <style>
+    :root {
+      --bg: #FAF5EC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3E9D8;
+      --text: #2C1E1A;
+      --text-muted: #6B5750;
+      --primary: #9E3B26;
+      --primary-dark: #7A2B1A;
+      --gold: #C9932B;
+      --gold-light: #E6BE68;
+      --border: #E5D7C3;
+      --open: #1F7A3E;
+      --open-bg: #E6F6EC;
+      --closed: #B92B27;
+      --closed-bg: #FDECEC;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DAA52;
+      --shadow: 0 10px 28px rgba(44, 30, 26, 0.08);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171210;
+      --bg-card: #231B18;
+      --bg-soft: #2D221E;
+      --text: #F7EFE6;
+      --text-muted: #BCA99F;
+      --primary: #C85238;
+      --primary-dark: #9E3B26;
+      --gold: #E0AE48;
+      --gold-light: #F2CB78;
+      --border: #3B2D28;
+      --open: #4ADE80;
+      --open-bg: rgba(31, 122, 62, 0.22);
+      --closed: #F87171;
+      --closed-bg: rgba(185, 43, 39, 0.22);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 96px;
+    }
+
+    /* Barra superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(158, 59, 38, 0.94);
+      backdrop-filter: blur(10px);
+      color: #FAF5EC;
+      border-bottom: 1px solid rgba(230, 190, 104, 0.3);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      font-size: 1.05rem;
+    }
+
+    .brand-diamond {
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      color: #FAF5EC;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FAF5EC;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 6px 11px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Hero artesanal con patrón geométrico */
+    .hero {
+      position: relative;
+      background-color: var(--primary);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(230, 190, 104, 0.16) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 2px, transparent 2px, transparent 18px);
+      color: #FAF5EC;
+      text-align: center;
+      padding: 46px 20px 76px;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Olla de barro animada */
+    .pot-wrapper {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .steam {
+      animation: steamRise 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .steam-2 { animation-delay: 0.55s; }
+    .steam-3 { animation-delay: 1.1s; }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(6px) scale(0.95); }
+      45% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(-10px) scale(1.08); }
+    }
+
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(250, 245, 236, 0.92);
+      max-width: 560px;
+      margin: 0 auto 22px;
+    }
+
+    /* Indicador de estado en vivo con horario exacto */
+    .status-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: rgba(23, 18, 16, 0.34);
+      border: 1px solid rgba(230, 190, 104, 0.45);
+      padding: 12px 20px;
+      border-radius: 16px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .status-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-dot.is-open {
+      background: #4ADE80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulseOpen 1.8s infinite;
+    }
+
+    .status-dot.is-closed {
+      background: #F87171;
+    }
+
+    @keyframes pulseOpen {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    .status-detail {
+      font-size: 0.88rem;
+      color: #F6E6C8;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1F1410;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #FAF5EC;
+      border: 1.5px solid rgba(250, 245, 236, 0.65);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Borde ondeado inferior del Hero */
+    .wave-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .wave-divider svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+
+    .wave-divider path {
+      fill: var(--bg);
+      transition: fill 0.25s ease;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    /* Encabezados con rombos dorados */
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-ornament {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .section-ornament::before,
+    .section-ornament::after {
+      content: "";
+      width: 34px;
+      height: 1.5px;
+      background: var(--gold);
+      opacity: 0.7;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      color: var(--text);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* Horario semanal */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .schedule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .schedule-card.today-highlight {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201, 147, 43, 0.25), var(--shadow);
+    }
+
+    .schedule-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .schedule-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .schedule-time {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.96rem;
+    }
+
+    .schedule-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Filtros de menú */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #FAF5EC;
+      border-color: var(--primary);
+    }
+
+    /* Tarjetas del menú */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .dish-card.has-qty {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1.5px rgba(158, 59, 38, 0.25), var(--shadow);
+    }
+
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dish-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .dish-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .dish-price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+
+    .dish-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-soft);
+      border-radius: 11px;
+      padding: 6px 10px;
+    }
+
+    .qty-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .qty-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #FAF5EC;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .qty-count {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Armador de Pedido WhatsApp */
+    .order-box {
+      background: var(--bg-card);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 42px;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .order-list {
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .order-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.93rem;
+    }
+
+    .order-empty {
+      color: var(--text-muted);
+      text-align: center;
+      padding: 28px 12px;
+      font-size: 0.94rem;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px solid var(--border);
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--gold);
+      border-color: transparent;
+    }
+
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #0B2614;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-clear:hover {
+      background: var(--bg-soft);
+      color: var(--text);
+    }
+
+    /* Ubicación y Mapa */
+    .location-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .location-info {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .location-info h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+    }
+
+    .location-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 290px;
+      border: 0;
+      display: block;
+    }
+
+    /* Barra flotante de resumen de pedido */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      width: min(94%, 560px);
+      background: var(--primary);
+      color: #FAF5EC;
+      padding: 12px 18px;
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(230, 190, 104, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+      transition: transform 0.28s ease;
+    }
+
+    .floating-bar.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .floating-bar strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .floating-bar span {
+      font-size: 0.84rem;
+      color: #F6E6C8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 18px 10px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 760px) {
+      .order-grid,
+      .location-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-link {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<nav class="topbar" aria-label="Navegación principal">
-  <div class="container topbar-inner">
-    <a href="#" class="brand">Cocina Económica</a>
-    <div class="nav-links">
-      <a href="#horarios">Horarios</a>
-      <a href="#platillos">Platillos</a>
-      <a href="#antojitos">Antojitos</a>
-      <a href="#bebidas">Bebidas</a>
-      <a href="#contacto">Ubicación</a>
-    </div>
-    <button type="button" class="theme-btn" id="theme-btn" aria-label="Cambiar tema">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="theme-icon" aria-hidden="true"></svg>
-    </button>
-  </div>
-</nav>
-
-<header class="hero tile">
-  <div class="container">
-    <div class="status-pill" id="status-pill" aria-live="polite">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span id="status-text">Verificando servicio...</span>
-    </div>
-
-    <svg class="hero-olla" viewBox="0 0 120 110" aria-hidden="true">
-      <g class="steam" fill="none" stroke="#E0B04F" stroke-width="3" stroke-linecap="round">
-        <path d="M46 34c-6-6 6-10 0-18"/>
-        <path d="M60 34c-6-6 6-10 0-18"/>
-        <path d="M74 34c-6-6 6-10 0-18"/>
-      </g>
-      <path d="M20 54c-10 0-10 18 4 18M100 54c10 0 10 18-4 18" fill="none" stroke="#E0B04F" stroke-width="4" stroke-linecap="round"/>
-      <path d="M22 52c0 38 16 54 38 54s38-16 38-54z" fill="#4A0F18" stroke="#E0B04F" stroke-width="3"/>
-      <path d="M26 66h68M29 78h62" stroke="#E0B04F" stroke-width="2" stroke-dasharray="4 5"/>
-      <ellipse cx="60" cy="52" rx="38" ry="8" fill="#6E1A27" stroke="#E0B04F" stroke-width="3"/>
-    </svg>
-
-    <h1>Cocina Económica</h1>
-    <div class="orn" aria-hidden="true"><i></i>◆<i></i></div>
-
-    <p class="hero-sub">Sabor casero en Barrio de Analco, Tecali. Platillos preparados al día entre semana y antojitos mexicanos cada domingo.</p>
-
-    <div class="hero-actions">
-      <a class="btn btn-wa" id="hero-wa" target="_blank" rel="noopener noreferrer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        Pedir por WhatsApp
-      </a>
-      <a class="btn btn-ghost-light" href="#platillos">Ver menú</a>
-    </div>
-  </div>
-</header>
-<div class="scallop" aria-hidden="true"></div>
-
-<main class="container">
-  <section id="horarios" class="section">
-    <div class="section-head">
-      <h2>Días que abrimos</h2>
-      <span class="section-kicker">Agenda semanal</span>
-    </div>
-    <div class="days-grid" id="l-dias"></div>
-  </section>
-
-  <section id="platillos" class="section">
-    <div class="section-head">
-      <h2>Platillos</h2>
-      <span class="section-kicker">Mar · Mié · Vie</span>
-    </div>
-    <ul class="menu-grid" id="l-platillos"></ul>
-  </section>
-
-  <section id="antojitos" class="section">
-    <div class="feature-panel tile">
-      <span class="section-kicker">Solo los domingos</span>
-      <h2>Antojitos mexicanos</h2>
-      <p>Preparados al momento para cerrar la semana con buen sabor.</p>
-      <div class="chips" id="l-antojitos"></div>
-    </div>
-  </section>
-
-  <section id="bebidas" class="section">
-    <div class="section-head">
-      <h2>Bebidas</h2>
-      <span class="section-kicker">Para acompañar</span>
-    </div>
-    <ul class="menu-grid" id="l-bebidas"></ul>
-  </section>
-
-  <section id="contacto" class="section">
-    <div class="contact-card">
-      <div class="contact-info">
-        <span class="section-kicker">Visítanos o haz tu pedido</span>
-        <h2>Contáctanos</h2>
-        <a class="contact-tel" id="tel-link" href="tel:2231015311">223 101 5311</a>
-        <address id="dir-text">Calle 11 Sur s/n, Barrio de Analco, Tecali</address>
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-diamond">◆</span>
+        <span>Cocina Económica</span>
       </div>
-      <div class="contact-actions">
-        <a class="btn btn-wa" id="wa-link" target="_blank" rel="noopener noreferrer">Enviar WhatsApp</a>
-        <a class="btn btn-wine" id="map-link" target="_blank" rel="noopener noreferrer">Ver ubicación en el mapa</a>
+      <div class="nav-actions">
+        <a href="#horarios" class="nav-link">Horarios</a>
+        <a href="#menu" class="nav-link">Menú</a>
+        <a href="#pedido" class="nav-link">Armar pedido</a>
+        <a href="#ubicacion" class="nav-link">Ubicación</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Cambiar tema">🌙</button>
       </div>
     </div>
+  </header>
+
+  <!-- Hero con olla animada, patrón geométrico y borde ondeado -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="pot-wrapper" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="110" height="110">
+          <!-- Vapor animado -->
+          <path class="steam steam-1" d="M44 34 C40 24, 48 18, 44 10" stroke="#FAF5EC" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <path class="steam steam-2" d="M60 30 C56 20, 64 14, 60 6" stroke="#E6BE68" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <path class="steam steam-3" d="M76 34 C72 24, 80 18, 76 10" stroke="#FAF5EC" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <!-- Borde de la olla -->
+          <ellipse cx="60" cy="48" rx="28" ry="8" fill="#D4A017" />
+          <!-- Asas -->
+          <path d="M30 60 C18 60, 18 76, 30 76" stroke="#FAF5EC" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M90 60 C102 60, 102 76, 90 76" stroke="#FAF5EC" stroke-width="4" fill="none" stroke-linecap="round" />
+          <!-- Cuerpo de la olla de barro -->
+          <path d="M32 48 C24 54, 24 88, 36 98 C44 104, 76 104, 84 98 C96 88, 96 54, 88 48 Z" fill="#B8432E" stroke="#FAF5EC" stroke-width="3.2" />
+          <!-- Gremio artesanal dorado -->
+          <path d="M34 70 L42 63 L51 70 L60 63 L69 70 L78 63 L86 70" stroke="#E6BE68" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <h1>Cocina Económica</h1>
+      <p class="hero-subtitle">Comida hecha al momento con sazón de casa en Barrio de Analco, Tecali de Herrera.</p>
+
+      <!-- Indicador en vivo con horario exacto -->
+      <div class="status-pill" id="statusPill" role="status" aria-live="polite">
+        <div class="status-main">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusTitle">Consultando horario...</span>
+        </div>
+        <div class="status-detail" id="statusDetail"></div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-gold">Ver Menú y Armar Pedido</a>
+        <a href="https://wa.me/522231015311?text=Hola%2C%20quisiera%20pedir%20informes%20del%20men%C3%BA%20de%20hoy." target="_blank" rel="noopener" class="btn btn-outline-light">WhatsApp Directo</a>
+      </div>
+    </div>
+
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path d="M0,36 C240,76 480,0 720,36 C960,72 1200,8 1440,36 L1440,70 L0,70 Z"></path>
+      </svg>
+    </div>
   </section>
-</main>
 
-<footer>
-  <p>Cocina Económica · Barrio de Analco, Tecali de Herrera</p>
-</footer>
+  <main class="container">
 
-<script>
-const NEGOCIO = {
-  telefono: "2231015311",
-  telefonoFormato: "223 101 5311",
-  whatsappMensaje: "Hola, me gustaría consultar el menú de hoy en Cocina Económica.",
-  direccion: "Calle 11 Sur s/n, Barrio de Analco, Tecali",
-  mapaUrl: "https://maps.app.goo.gl/FoJTXhNRoCgwQp2TA",
+    <!-- Horarios exactos -->
+    <section id="horarios">
+      <div class="section-header">
+        <div class="section-ornament">◆ ◆ ◆</div>
+        <h2>Horarios de Atención</h2>
+        <p>El indicador superior se actualiza automáticamente con la hora actual.</p>
+      </div>
+      <div class="schedule-grid" id="scheduleGrid"></div>
+    </section>
 
-  horarios: new Map([
-    [2, { nombre: "Martes", tipo: "Cocina Económica" }],
-    [3, { nombre: "Miércoles", tipo: "Cocina Económica" }],
-    [5, { nombre: "Viernes", tipo: "Cocina Económica" }],
-    [0, { nombre: "Domingo", tipo: "Antojitos mexicanos" }]
-  ]),
+    <!-- Menú interactivo -->
+    <section id="menu">
+      <div class="section-header">
+        <div class="section-ornament">◆ ◆ ◆</div>
+        <h2>Nuestro Menú</h2>
+        <p>Toca <strong>+</strong> en los platillos que quieras para armar tu pedido de WhatsApp.</p>
+      </div>
 
-  menu: {
-    platillos: [
-      { nombre: "Chilaquiles", popular: true },
-      { nombre: "Quesadillas" },
-      { nombre: "Picaditas" },
-      { nombre: "Tacos de bistec", popular: true }
-    ],
-    antojitos: [
-      "Elotes", "Esquites", "Plátanos fritos", "Churros",
-      "Maruchan", "Salchipapas", "Tacos dorados", "Alitas"
-    ],
-    bebidas: [
-      { nombre: "Café de olla", popular: true },
-      { nombre: "Micheladas" },
-      { nombre: "Blue" }
-    ]
-  }
-};
+      <div class="menu-tabs" role="tablist">
+        <button class="tab-btn active" data-filter="todos" type="button">Todos</button>
+        <button class="tab-btn" data-filter="entre-semana" type="button">Mar, Mié y Vie</button>
+        <button class="tab-btn" data-filter="domingo" type="button">Domingos de Antojitos</button>
+        <button class="tab-btn" data-filter="bebidas" type="button">Bebidas</button>
+      </div>
 
-function renderMenu(containerId, items) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  const frag = document.createDocumentFragment();
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
 
-  items.forEach(item => {
-    const li = document.createElement("li");
-    li.className = "menu-item";
+    <!-- Armador de pedido para WhatsApp -->
+    <section id="pedido" class="order-box">
+      <div class="section-header" style="margin-bottom: 10px;">
+        <div class="section-ornament">◆</div>
+        <h2>Armador de Pedido para WhatsApp</h2>
+        <p>Revisa tu selección, agrega tus indicaciones y envíalo en un clic al <strong>223 101 5311</strong>.</p>
+      </div>
 
-    const name = document.createElement("span");
-    name.className = "menu-name";
-    name.textContent = item.nombre;
-    li.appendChild(name);
+      <div class="order-grid">
+        <div class="order-list">
+          <div id="orderItemsContainer"></div>
+          <div class="order-total">
+            <span>Total estimado:</span>
+            <span id="orderTotal">$0 MXN</span>
+          </div>
+        </div>
 
-    if (item.popular) {
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = "Favorito";
-      li.appendChild(tag);
+        <form id="orderForm" novalidate>
+          <div class="form-group">
+            <label for="customerName">Tu nombre</label>
+            <input type="text" id="customerName" class="form-control" placeholder="Ej. Natalia" />
+          </div>
+
+          <div class="form-group">
+            <label for="orderMode">Modalidad</label>
+            <select id="orderMode" class="form-control">
+              <option value="Para recoger en el local">Para recoger en el local</option>
+              <option value="Para comer aquí">Para comer aquí</option>
+              <option value="A domicilio (confirmar cobertura)">A domicilio (confirmar cobertura)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="orderNotes">Indicaciones (salsa, sin cebolla, hora aproximada)</label>
+            <textarea id="orderNotes" class="form-control" rows="3" placeholder="Ej. Chilaquiles con salsa verde, sin cebolla y café poco dulce."></textarea>
+          </div>
+
+          <div class="order-actions">
+            <button type="submit" class="btn btn-whatsapp" id="sendWhatsappBtn">Enviar pedido por WhatsApp</button>
+            <button type="button" class="btn btn-clear" id="clearOrderBtn">Vaciar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="ubicacion">
+      <div class="section-header">
+        <div class="section-ornament">◆ ◆ ◆</div>
+        <h2>Encuéntranos</h2>
+      </div>
+
+      <div class="location-card">
+        <div class="location-info">
+          <h3>Barrio de Analco, Tecali de Herrera</h3>
+          <p><strong>Dirección:</strong> Calle 11 Sur s/n, Barrio de Analco, Tecali de Herrera, Puebla.</p>
+          <p><strong>Teléfono / WhatsApp:</strong> 223 101 5311</p>
+          <div>
+            <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Calle+11+Sur,+Barrio+de+Analco,+Tecali+de+Herrera,+Puebla">Abrir en Google Maps</a>
+          </div>
+        </div>
+        <iframe
+          class="map-frame"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación de Cocina Económica en Tecali de Herrera"
+          src="https://www.google.com/maps?q=Calle+11+Sur,+Barrio+de+Analco,+Tecali+de+Herrera,+Puebla&output=embed">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>◆ Cocina Económica — Calle 11 Sur s/n, Barrio de Analco, Tecali de Herrera, Puebla ◆</p>
+  </footer>
+
+  <!-- Barra flotante cuando hay productos en el pedido -->
+  <div class="floating-bar" id="floatingBar">
+    <div>
+      <strong id="floatingCount">0 productos en tu pedido</strong>
+      <span id="floatingTotal">Total estimado: $0 MXN</span>
+    </div>
+    <a href="#pedido" class="btn btn-gold" style="padding: 9px 14px; font-size: 0.88rem;">Ver y enviar</a>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN CENTRAL (Edita aquí teléfono, horarios y precios)
+       ===================================================================== */
+    const CONFIG = {
+      businessName: "Cocina Económica",
+      whatsappNumber: "522231015311",
+      // Días: 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
+      // Formato 24h: [hora, minuto]
+      schedule: {
+        0: { open: [17, 0], close: [22, 0], label: "Domingos de Antojitos", desc: "Elotes, esquites, alitas y bebidas." },
+        1: null,
+        2: { open: [9, 0],  close: [16, 0], label: "Martes",    desc: "Menú de entre semana y bebidas." },
+        3: { open: [9, 0],  close: [16, 0], label: "Miércoles", desc: "Menú de entre semana y bebidas." },
+        4: null,
+        5: { open: [9, 0],  close: [16, 0], label: "Viernes",   desc: "Menú de entre semana y bebidas." },
+        6: null
+      }
+    };
+
+    const DAY_NAMES = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+
+    const MENU = [
+      // Entre semana (Mar, Mié y Vie)
+      { id: "chilaquiles", name: "Chilaquiles", category: "entre-semana", tag: "Mar • Mié • Vie", price: 65, desc: "Totopos crujientes en salsa verde o roja con crema, queso y cebolla." },
+      { id: "quesadillas", name: "Quesadillas", category: "entre-semana", tag: "Mar • Mié • Vie", price: 25, desc: "Al comal o fritas con queso fundido y guisado a elegir." },
+      { id: "picaditas",   name: "Picaditas",   category: "entre-semana", tag: "Mar • Mié • Vie", price: 20, desc: "Hechas a mano con salsa verde o roja, cebolla y queso rallado." },
+      { id: "tacos-bistec",name: "Tacos de Bistec", category: "entre-semana", tag: "Mar • Mié • Vie", price: 22, desc: "Bistec asado al momento con cilantro, cebolla y salsa de la casa." },
+
+      // Domingos de Antojitos
+      { id: "elotes",  name: "Elotes Preparados", category: "domingo", tag: "Domingos", price: 30, desc: "Con mayonesa, queso, limón y chile del que pica o del que no pica." },
+      { id: "esquites",name: "Esquites",          category: "domingo", tag: "Domingos", price: 35, desc: "Calientitos en vaso, preparados al gusto con epazote, limón y queso." },
+      { id: "alitas",  name: "Orden de Alitas",   category: "domingo", tag: "Domingos", price: 85, desc: "Crujientes y bañadas en tu salsa favorita." },
+
+      // Bebidas
+      { id: "cafe-olla", name: "Café de Olla", category: "bebidas", tag: "Bebida caliente", price: 25, desc: "Tradicional con canela y piloncillo, recién salido de la olla." },
+      { id: "michelada", name: "Michelada",    category: "bebidas", tag: "Bebida fría",     price: 65, desc: "Escarchada con miguelito, limón y mezcla de salsas." },
+      { id: "blue",      name: "Blue (Azulito)", category: "bebidas", tag: "Bebida fría",   price: 70, desc: "Refrescante, escarchado y bien frío." }
+    ];
+
+    /* =====================================================================
+       UTILIDADES DE HORARIO EXACTO E INDICADOR DE ESTADO
+       ===================================================================== */
+    function formatTime12h([h, m]) {
+      const period = h >= 12 ? "PM" : "AM";
+      const hour12 = h % 12 === 0 ? 12 : h % 12;
+      const mins = String(m).padStart(2, "0");
+      return `${hour12}:${mins} ${period}`;
     }
-    frag.appendChild(li);
-  });
-  el.appendChild(frag);
-}
 
-function renderChips(containerId, items) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  const frag = document.createDocumentFragment();
-  items.forEach(texto => {
-    const span = document.createElement("span");
-    span.textContent = texto;
-    frag.appendChild(span);
-  });
-  el.appendChild(frag);
-}
+    function toMinutes([h, m]) {
+      return h * 60 + m;
+    }
 
-function renderHorariosYEstado() {
-  const hoy = new Date().getDay();
-  const diasEl = document.getElementById("l-dias");
-  const pill = document.getElementById("status-pill");
-  const statusText = document.getElementById("status-text");
+    function getNextOpening(nowDay, nowMinutes) {
+      const todaySlot = CONFIG.schedule[nowDay];
+      if (todaySlot && nowMinutes < toMinutes(todaySlot.open)) {
+        return { dayText: "hoy", timeText: formatTime12h(todaySlot.open) };
+      }
+      for (let offset = 1; offset <= 7; offset++) {
+        const nextDay = (nowDay + offset) % 7;
+        const slot = CONFIG.schedule[nextDay];
+        if (slot) {
+          const dayText = offset === 1 ? "mañana" : `el ${DAY_NAMES[nextDay]}`;
+          return { dayText, timeText: formatTime12h(slot.open) };
+        }
+      }
+      return null;
+    }
 
-  if (diasEl) {
-    const frag = document.createDocumentFragment();
-    NEGOCIO.horarios.forEach((info, diaNum) => {
-      const card = document.createElement("div");
-      card.className = "day-card" + (diaNum === hoy ? " is-today" : "");
+    function updateLiveStatus() {
+      const now = new Date();
+      const day = now.getDay();
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const slot = CONFIG.schedule[day];
 
-      const strong = document.createElement("strong");
-      strong.textContent = info.nombre + (diaNum === hoy ? " · Hoy" : "");
+      const dot = document.getElementById("statusDot");
+      const title = document.getElementById("statusTitle");
+      const detail = document.getElementById("statusDetail");
 
-      const span = document.createElement("span");
-      span.textContent = info.tipo;
+      if (slot && nowMinutes >= toMinutes(slot.open) && nowMinutes < toMinutes(slot.close)) {
+        dot.className = "status-dot is-open";
+        title.textContent = "Abierto ahora";
+        detail.textContent = `Horario de hoy (${DAY_NAMES[day]}): ${formatTime12h(slot.open)} a ${formatTime12h(slot.close)}`;
+      } else {
+        dot.className = "status-dot is-closed";
+        title.textContent = "Cerrado en este momento";
+        const next = getNextOpening(day, nowMinutes);
+        if (slot && nowMinutes < toMinutes(slot.open)) {
+          detail.textContent = `Hoy abrimos de ${formatTime12h(slot.open)} a ${formatTime12h(slot.close)}`;
+        } else if (next) {
+          detail.textContent = `Volvemos a abrir ${next.dayText} a las ${next.timeText}`;
+        } else {
+          detail.textContent = "Consulta disponibilidad por WhatsApp";
+        }
+      }
+    }
 
-      card.append(strong, span);
-      frag.appendChild(card);
+    function renderScheduleCards() {
+      const today = new Date().getDay();
+      const grid = document.getElementById("scheduleGrid");
+      const weekdaySlot = CONFIG.schedule[2];
+      const sundaySlot = CONFIG.schedule[0];
+
+      const blocks = [
+        {
+          badge: "Entre semana",
+          title: "Martes, Miércoles y Viernes",
+          time: `${formatTime12h(weekdaySlot.open)} – ${formatTime12h(weekdaySlot.close)}`,
+          desc: "Chilaquiles, quesadillas, picaditas, tacos de bistec y bebidas.",
+          isToday: [2, 3, 5].includes(today)
+        },
+        {
+          badge: "Fin de semana",
+          title: "Domingos de Antojitos",
+          time: `${formatTime12h(sundaySlot.open)} – ${formatTime12h(sundaySlot.close)}`,
+          desc: "Elotes, esquites, alitas, café de olla, micheladas y blue.",
+          isToday: today === 0
+        },
+        {
+          badge: "Descanso",
+          title: "Lunes, Jueves y Sábado",
+          time: "Cerrado",
+          desc: "Puedes agendar o consultar pedidos especiales por WhatsApp.",
+          isToday: [1, 4, 6].includes(today)
+        }
+      ];
+
+      grid.innerHTML = blocks.map(b => `
+        <article class="schedule-card ${b.isToday ? "today-highlight" : ""}">
+          <span class="schedule-badge">${b.isToday ? "Hoy • " : ""}${b.badge}</span>
+          <h3>${b.title}</h3>
+          <div class="schedule-time">${b.time}</div>
+          <p class="schedule-desc">${b.desc}</p>
+        </article>
+      `).join("");
+    }
+
+    /* =====================================================================
+       MENÚ Y ARMADOR DE PEDIDO PARA WHATSAPP
+       ===================================================================== */
+    const cart = {};
+    let activeFilter = "todos";
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const items = activeFilter === "todos"
+        ? MENU
+        : MENU.filter(item => item.category === activeFilter);
+
+      grid.innerHTML = items.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <article class="dish-card ${qty > 0 ? "has-qty" : ""}">
+            <div>
+              <div class="dish-top">
+                <div>
+                  <span class="dish-tag">${item.tag}</span>
+                  <h3 class="dish-name">${item.name}</h3>
+                </div>
+                <span class="dish-price">$${item.price}</span>
+              </div>
+              <p class="dish-desc">${item.desc}</p>
+            </div>
+            <div class="qty-control">
+              <span class="qty-label">${qty > 0 ? `Subtotal: $${qty * item.price}` : "Agregar al pedido"}</span>
+              <div class="qty-buttons">
+                <button class="qty-btn" type="button" data-action="dec" data-id="${item.id}" ${qty === 0 ? "disabled" : ""} aria-label="Quitar ${item.name}">−</button>
+                <span class="qty-count">${qty}</span>
+                <button class="qty-btn" type="button" data-action="inc" data-id="${item.id}" aria-label="Agregar ${item.name}">+</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("orderItemsContainer");
+      const totalEl = document.getElementById("orderTotal");
+      const floatingBar = document.getElementById("floatingBar");
+      const floatingCount = document.getElementById("floatingCount");
+      const floatingTotal = document.getElementById("floatingTotal");
+
+      const selected = MENU.filter(item => (cart[item.id] || 0) > 0);
+      let total = 0;
+      let totalQty = 0;
+
+      if (selected.length === 0) {
+        container.innerHTML = `<p class="order-empty">Aún no agregas platillos. Sube al menú y toca <strong>+</strong> para armar tu pedido.</p>`;
+      } else {
+        container.innerHTML = `
+          <ul class="order-items">
+            ${selected.map(item => {
+              const qty = cart[item.id];
+              const sub = qty * item.price;
+              total += sub;
+              totalQty += qty;
+              return `
+                <li class="order-item">
+                  <span><strong>${qty}x</strong> ${item.name}</span>
+                  <span>$${sub} MXN</span>
+                </li>
+              `;
+            }).join("")}
+          </ul>
+        `;
+      }
+
+      totalEl.textContent = `$${total} MXN`;
+      floatingCount.textContent = `${totalQty} ${totalQty === 1 ? "producto" : "productos"} en tu pedido`;
+      floatingTotal.textContent = `Total estimado: $${total} MXN`;
+      floatingBar.classList.toggle("visible", totalQty > 0);
+    }
+
+    document.getElementById("menuGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".qty-btn");
+      if (!btn) return;
+      const { id, action } = btn.dataset;
+      const current = cart[id] || 0;
+      cart[id] = action === "inc" ? current + 1 : Math.max(0, current - 1);
+      renderMenu();
+      renderCart();
     });
-    diasEl.appendChild(frag);
-  }
 
-  const servicioHoy = NEGOCIO.horarios.get(hoy);
-  if (servicioHoy) {
-    pill.classList.add("is-open");
-    statusText.textContent = `Abierto hoy · ${servicioHoy.tipo}`;
-  } else {
-    statusText.textContent = "Hoy cerrado · Abrimos mar, mié, vie y dom";
-  }
-}
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderMenu();
+      });
+    });
 
-function initContacto() {
-  const waUrl = `https://wa.me/52${NEGOCIO.telefono}?text=${encodeURIComponent(NEGOCIO.whatsappMensaje)}`;
-  document.getElementById("tel-link").href = `tel:${NEGOCIO.telefono}`;
-  document.getElementById("tel-link").textContent = NEGOCIO.telefonoFormato;
-  document.getElementById("dir-text").textContent = NEGOCIO.direccion;
-  document.getElementById("wa-link").href = waUrl;
-  document.getElementById("hero-wa").href = waUrl;
-  document.getElementById("map-link").href = NEGOCIO.mapaUrl;
-}
+    document.getElementById("clearOrderBtn").addEventListener("click", () => {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      document.getElementById("orderNotes").value = "";
+      renderMenu();
+      renderCart();
+    });
 
-function initTema() {
-  const btn = document.getElementById("theme-btn");
-  const icon = document.getElementById("theme-icon");
-  const root = document.documentElement;
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const selected = MENU.filter(item => (cart[item.id] || 0) > 0);
+      if (selected.length === 0) {
+        alert("Primero agrega al menos un platillo o bebida del menú.");
+        return;
+      }
 
-  const SUN = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-  const MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      const name = document.getElementById("customerName").value.trim() || "Cliente";
+      const mode = document.getElementById("orderMode").value;
+      const notes = document.getElementById("orderNotes").value.trim();
 
-  const actualizar = () => {
-    const oscuro = root.getAttribute("data-theme") === "dark" ||
-      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    icon.innerHTML = oscuro ? SUN : MOON;
-    btn.setAttribute("aria-label", oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
-  };
+      let total = 0;
+      const lines = selected.map(item => {
+        const qty = cart[item.id];
+        const sub = qty * item.price;
+        total += sub;
+        return `• ${qty}x ${item.name} ($${sub})`;
+      });
 
-  btn.addEventListener("click", () => {
-    const actual = root.getAttribute("data-theme");
-    const prefiereOscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const nuevo = actual ? (actual === "dark" ? "light" : "dark") : (prefiereOscuro ? "light" : "dark");
-    root.setAttribute("data-theme", nuevo);
-    actualizar();
-  });
+      const message = [
+        `Hola *${CONFIG.businessName}*, quiero hacer el siguiente pedido:`,
+        ``,
+        ...lines,
+        ``,
+        `*Total estimado:* $${total} MXN`,
+        `*Nombre:* ${name}`,
+        `*Modalidad:* ${mode}`,
+        notes ? `*Notas:* ${notes}` : null
+      ].filter(Boolean).join("\n");
 
-  actualizar();
-}
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    });
 
-renderHorariosYEstado();
-renderMenu("l-platillos", NEGOCIO.menu.platillos);
-renderChips("l-antojitos", NEGOCIO.menu.antojitos);
-renderMenu("l-bebidas", NEGOCIO.menu.bebidas);
-initContacto();
-initTema();
-</script>
+    /* =====================================================================
+       MODO OSCURO CON PERSISTENCIA
+       ===================================================================== */
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("cocina_theme", theme);
+    }
+
+    applyTheme(localStorage.getItem("cocina_theme") || "light");
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    /* =====================================================================
+       INICIALIZACIÓN
+       ===================================================================== */
+    renderScheduleCards();
+    updateLiveStatus();
+    setInterval(updateLiveStatus, 60000);
+    renderMenu();
+    renderCart();
+  </script>
 </body>
 </html>
