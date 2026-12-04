@@ -24,7 +24,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cocina Económica — Sabor Casero en Tecali de Herrera" />
-  <meta name="twitter:description" content="Consulta el menú, revisa si estamos abiertos y arma tu pedido rápido por WhatsApp." />
+  <meta name="twitter:description" content="Consulta el menú, revisa nuestros días de servicio y arma tu pedido rápido por WhatsApp." />
   <meta name="twitter:image" content="https://TU-USUARIO.github.io/TU-REPO/portada.jpg" />
 
   <style>
@@ -214,7 +214,7 @@
       margin: 0 auto 22px;
     }
 
-    /* Indicador de estado en vivo con horario exacto */
+    /* Indicador de estado en vivo por día */
     .status-pill {
       display: inline-flex;
       flex-direction: column;
@@ -373,7 +373,7 @@
       margin-top: 4px;
     }
 
-    /* Horario semanal */
+    /* Días de servicio */
     .schedule-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -413,10 +413,10 @@
       margin-bottom: 4px;
     }
 
-    .schedule-time {
+    .schedule-status {
       font-weight: 700;
       color: var(--gold);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
     .schedule-desc {
@@ -773,7 +773,7 @@
         <span>Cocina Económica</span>
       </div>
       <div class="nav-actions">
-        <a href="#horarios" class="nav-link">Horarios</a>
+        <a href="#dias" class="nav-link">Días de servicio</a>
         <a href="#menu" class="nav-link">Menú</a>
         <a href="#pedido" class="nav-link">Armar pedido</a>
         <a href="#ubicacion" class="nav-link">Ubicación</a>
@@ -801,11 +801,11 @@
       <h1>Cocina Económica</h1>
       <p class="hero-subtitle">Comida hecha al momento con sazón de casa en Barrio de Analco, Tecali de Herrera.</p>
 
-      <!-- Indicador en vivo con horario exacto -->
+      <!-- Indicador en vivo por día de servicio -->
       <div class="status-pill" id="statusPill" role="status" aria-live="polite">
         <div class="status-main">
           <span class="status-dot" id="statusDot"></span>
-          <span id="statusTitle">Consultando horario...</span>
+          <span id="statusTitle">Consultando disponibilidad...</span>
         </div>
         <div class="status-detail" id="statusDetail"></div>
       </div>
@@ -825,12 +825,12 @@
 
   <main class="container">
 
-    <!-- Horarios exactos -->
-    <section id="horarios">
+    <!-- Días de servicio -->
+    <section id="dias">
       <div class="section-header">
         <div class="section-ornament">◆ ◆ ◆</div>
-        <h2>Horarios de Atención</h2>
-        <p>El indicador superior se actualiza automáticamente con la hora actual.</p>
+        <h2>Días de Servicio</h2>
+        <p>El indicador superior se actualiza automáticamente según el día de la semana.</p>
       </div>
       <div class="schedule-grid" id="scheduleGrid"></div>
     </section>
@@ -910,17 +910,16 @@
           <p><strong>Dirección:</strong> Calle 11 Sur s/n, Barrio de Analco, Tecali de Herrera, Puebla.</p>
           <p><strong>Teléfono / WhatsApp:</strong> 223 101 5311</p>
           <div>
-            <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/@18.9015647,-97.976937,2171a,75y,240.62h,81.5t/data=!3m7!1e1!3m5!1sd2A5WEamI7N6zQImRv9Uig!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D8.5%26panoid%3Dd2A5WEamI7N6zQImRv9Uig%26yaw%3D240.62!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D">Abrir en Google Maps</a>
+            <a class="btn btn-gold" target="_blank" rel="noopener" href="https://www.google.com/maps/place/18%C2%B054'05.7%22N+97%C2%B058'36.6%22W/@18.9015647,-97.976937,2171a,75y,77.22h,90.97t/data=!3m7!1e1!3m5!1sd2A5WEamI7N6zQImRv9Uig!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-0.9670401138128994%26panoid%3Dd2A5WEamI7N6zQImRv9Uig%26yaw%3D77.22258591441411!7i16384!8i8192!4m4!3m3!8m2!3d18.9015694!4d-97.976833?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D">Abrir en Google Maps</a>
           </div>
         </div>
         <iframe
-  class="map-frame"
-  loading="lazy"
-  referrerpolicy="no-referrer-when-downgrade"
-  title="Ubicación de Cocina Económica en Tecali de Herrera"
-  src="https://www.google.com/maps?q=18.9015694,-97.976833&z=18&output=embed">
-</iframe>
-
+          class="map-frame"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación de Cocina Económica en Tecali de Herrera"
+          src="https://www.google.com/maps?q=18.9015694,-97.976833&z=18&output=embed">
+        </iframe>
       </div>
     </section>
   </main>
@@ -940,19 +939,19 @@
 
   <script>
     /* =====================================================================
-       CONFIGURACIÓN CENTRAL (Edita aquí teléfono, horarios y platillos)
+       CONFIGURACIÓN CENTRAL (Días de servicio y platillos)
        ===================================================================== */
     const CONFIG = {
       businessName: "Cocina Económica",
       whatsappNumber: "522231015311",
       // Días: 0=Domingo, 1=Lunes, 2=Martes, 3=Miércoles, 4=Jueves, 5=Viernes, 6=Sábado
       schedule: {
-        0: { open: [17, 0], close: [22, 0], label: "Domingos de Antojitos", desc: "Elotes, esquites, alitas y bebidas." },
+        0: { label: "Domingos de Antojitos", desc: "Elotes, esquites, alitas y bebidas." },
         1: null,
-        2: { open: [9, 0],  close: [16, 0], label: "Martes",    desc: "Menú de entre semana y bebidas." },
-        3: { open: [9, 0],  close: [16, 0], label: "Miércoles", desc: "Menú de entre semana y bebidas." },
+        2: { label: "Martes",    desc: "Menú de entre semana y bebidas." },
+        3: { label: "Miércoles", desc: "Menú de entre semana y bebidas." },
         4: null,
-        5: { open: [9, 0],  close: [16, 0], label: "Viernes",   desc: "Menú de entre semana y bebidas." },
+        5: { label: "Viernes",   desc: "Menú de entre semana y bebidas." },
         6: null
       }
     };
@@ -978,88 +977,63 @@
     ];
 
     /* =====================================================================
-       HORARIO EXACTO E INDICADOR DE ESTADO
+       INDICADOR DE ESTADO POR DÍA DE SERVICIO (SIN HORAS)
        ===================================================================== */
-    function formatTime12h([h, m]) {
-      const period = h >= 12 ? "PM" : "AM";
-      const hour12 = h % 12 === 0 ? 12 : h % 12;
-      const mins = String(m).padStart(2, "0");
-      return `${hour12}:${mins} ${period}`;
-    }
-
-    function toMinutes([h, m]) {
-      return h * 60 + m;
-    }
-
-    function getNextOpening(nowDay, nowMinutes) {
-      const todaySlot = CONFIG.schedule[nowDay];
-      if (todaySlot && nowMinutes < toMinutes(todaySlot.open)) {
-        return { dayText: "hoy", timeText: formatTime12h(todaySlot.open) };
-      }
+    function getNextOpenDay(nowDay) {
       for (let offset = 1; offset <= 7; offset++) {
         const nextDay = (nowDay + offset) % 7;
-        const slot = CONFIG.schedule[nextDay];
-        if (slot) {
-          const dayText = offset === 1 ? "mañana" : `el ${DAY_NAMES[nextDay]}`;
-          return { dayText, timeText: formatTime12h(slot.open) };
+        if (CONFIG.schedule[nextDay]) {
+          return offset === 1 ? "mañana" : `el ${DAY_NAMES[nextDay]}`;
         }
       }
       return null;
     }
 
     function updateLiveStatus() {
-      const now = new Date();
-      const day = now.getDay();
-      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      const day = new Date().getDay();
       const slot = CONFIG.schedule[day];
 
       const dot = document.getElementById("statusDot");
       const title = document.getElementById("statusTitle");
       const detail = document.getElementById("statusDetail");
 
-      if (slot && nowMinutes >= toMinutes(slot.open) && nowMinutes < toMinutes(slot.close)) {
+      if (slot) {
         dot.className = "status-dot is-open";
-        title.textContent = "Abierto ahora";
-        detail.textContent = `Horario de hoy (${DAY_NAMES[day]}): ${formatTime12h(slot.open)} a ${formatTime12h(slot.close)}`;
+        title.textContent = "Hoy hay servicio";
+        detail.textContent = `Hoy (${DAY_NAMES[day]}): ${slot.desc}`;
       } else {
         dot.className = "status-dot is-closed";
-        title.textContent = "Cerrado en este momento";
-        const next = getNextOpening(day, nowMinutes);
-        if (slot && nowMinutes < toMinutes(slot.open)) {
-          detail.textContent = `Hoy abrimos de ${formatTime12h(slot.open)} a ${formatTime12h(slot.close)}`;
-        } else if (next) {
-          detail.textContent = `Volvemos a abrir ${next.dayText} a las ${next.timeText}`;
-        } else {
-          detail.textContent = "Consulta disponibilidad por WhatsApp";
-        }
+        title.textContent = "Hoy descansamos";
+        const nextDay = getNextOpenDay(day);
+        detail.textContent = nextDay
+          ? `Volvemos a abrir ${nextDay} • Consulta por WhatsApp`
+          : "Consulta disponibilidad por WhatsApp";
       }
     }
 
     function renderScheduleCards() {
       const today = new Date().getDay();
       const grid = document.getElementById("scheduleGrid");
-      const weekdaySlot = CONFIG.schedule[2];
-      const sundaySlot = CONFIG.schedule[0];
 
       const blocks = [
         {
           badge: "Entre semana",
           title: "Martes, Miércoles y Viernes",
-          time: `${formatTime12h(weekdaySlot.open)} – ${formatTime12h(weekdaySlot.close)}`,
+          status: "Servicio de comida casera",
           desc: "Chilaquiles, quesadillas, picaditas, tacos de bistec y bebidas.",
           isToday: [2, 3, 5].includes(today)
         },
         {
           badge: "Fin de semana",
           title: "Domingos de Antojitos",
-          time: `${formatTime12h(sundaySlot.open)} – ${formatTime12h(sundaySlot.close)}`,
+          status: "Servicio de antojitos",
           desc: "Elotes, esquites, alitas, café de olla, micheladas y blue.",
           isToday: today === 0
         },
         {
           badge: "Descanso",
           title: "Lunes, Jueves y Sábado",
-          time: "Cerrado",
+          status: "Cerrado",
           desc: "Puedes agendar o consultar pedidos especiales por WhatsApp.",
           isToday: [1, 4, 6].includes(today)
         }
@@ -1069,7 +1043,7 @@
         <article class="schedule-card ${b.isToday ? "today-highlight" : ""}">
           <span class="schedule-badge">${b.isToday ? "Hoy • " : ""}${b.badge}</span>
           <h3>${b.title}</h3>
-          <div class="schedule-time">${b.time}</div>
+          <div class="schedule-status">${b.status}</div>
           <p class="schedule-desc">${b.desc}</p>
         </article>
       `).join("");
@@ -1217,7 +1191,6 @@
        ===================================================================== */
     renderScheduleCards();
     updateLiveStatus();
-    setInterval(updateLiveStatus, 60000);
     renderMenu();
     renderCart();
   </script>
